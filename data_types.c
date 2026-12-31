@@ -33,7 +33,7 @@ int main(void) {
 
 
   // 4. Boolean (requires <stdbool.h>)
-  bool isGood = true;
+  bool isGood = true; // true or 0
 
   if (isGood) {
     printf("C is great!\n");
