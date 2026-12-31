@@ -1,19 +1,3 @@
-//   bool yolo = false;
-//
-//   if (yolo) {
-//     printf("Value is TRUE\n");
-//   } else {
-//     printf("Value is FALSE\n");
-//   }
-//
-//   char initial = 'A';
-//   char name[] = "John Doe";
-//
-//   printf("Your name is %s and your initial is %c", name, initial);
-//
-//   return 0;
-// }
-
 #include <stdio.h>
 #include <stdbool.h>
 
