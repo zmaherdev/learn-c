@@ -8,7 +8,7 @@ int main (void) {
   char grade = '\0'; // null terminator to clear this out
   char name[30] = ""; // still takes up 30 bytes even if it's empty.
 
-  // to accept user input, you use scanf
+  // to accept user input, you use scanf and printf if you want to have a prompt
   printf("Age: ");
   scanf("%d", &age); // You assign it at 'age' address
   
@@ -20,9 +20,14 @@ int main (void) {
   // To solve this, you can add a space before %c.
   scanf(" %c", &grade);
   
+  // scanf cannot read whitespaces, it's where it stops. So, we use fgets (file get string) instead, but with it you don't have the luxury of the space trick before the format specifier.
+  // That's why we use getchar(); to eat up the linebreak from previous scanf
   getchar();
   printf("Name: ");
+  // we used sizeof() here to calculate length so that we don't manually change it every time we change the size of the variable
   fgets(name, sizeof(name), stdin);
+  // fgets appends \n at the end so, to remove it we use this to swap \n (last character) to a null terminator (\0)
+  // This requires <string.h>
   name[strlen(name) - 1] = '\0';
 
   printf("Hello, %s.\nYour age is %d and your GPA is %.2f with a grade of %c", name, age, gpa, grade);
